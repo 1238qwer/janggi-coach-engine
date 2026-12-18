@@ -13,7 +13,9 @@ Android 앱 "장기 코치"에 들어 있는 장기 엔진의 전체 소스입�
 NDK clang으로:
 ```
 clang++ --target=aarch64-linux-android26 -O3 -DLARGEBOARDS -DPRECOMPUTED_MAGICS -DNNUE_EMBEDDING_OFF \
-  -DIS_64BIT -DUSE_POPCNT -DUSE_NEON -flto=thin -static-libstdc++ -pie src/*.cpp src/nnue/*.cpp \
+  -DIS_64BIT -DUSE_POPCNT -DUSE_NEON -flto=thin -static-libstdc++ -pie \
+  -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 \
+  $(ls src/*.cpp | grep -v 'pyffish\|ffishjs') src/nnue/*.cpp \
   src/nnue/features/*.cpp src/syzygy/*.cpp -o fairy-stockfish-arm64
 ```
 앱에서는 이 실행 파일을 `libfsf.so` 이름으로 넣어 별도 프로세스로 실행하고, 장기 NNUE(`janggi-9991472750de.nnue`, Fairy-Stockfish 프로젝트 배포본)를 씁니다.
